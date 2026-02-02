@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Utility Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+    <div class="bg-gray-800 p-6 md:p-8 rounded-2xl shadow-2xl w-full max-w-md border border-gray-700">
+        <h2 class="text-3xl font-bold mb-6 text-blue-400 text-center">Login</h2>
+        
+        {% with msgs = get_flashed_messages() %}
+            {% for m in msgs %}
+                <div class="bg-red-900/20 border border-red-800 text-red-400 px-4 py-2 rounded mb-4 text-xs text-center italic">
+                    {{m}}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <div class="mb-4">
+                <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">ID Name</label>
+                <input type="text" name="idname" placeholder="Enter your unique ID" 
+                       class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 focus:border-blue-500 outline-none transition" required>
+            </div>
+            <div class="mb-6">
+                <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">Password</label>
+                <input type="password" name="password" placeholder="••••••••" 
+                       class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 focus:border-blue-500 outline-none transition" required>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition duration-200 shadow-lg shadow-blue-900/20">
+                Sign In
+            </button>
+        </form>
+
+        <div class="mt-8 pt-6 border-t border-gray-700 flex justify-between items-center text-xs">
+            <a href="/register" class="text-green-400 hover:text-green-300 font-semibold transition">Create Account</a>
+            <a href="/forgot_password" class="text-red-400 hover:text-red-300 font-semibold transition">Forgot Password?</a>
+        </div>
+    </div>
+</body>
+</html>

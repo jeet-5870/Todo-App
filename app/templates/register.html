@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Utility Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+    <div class="bg-gray-800 p-6 md:p-8 rounded-2xl shadow-2xl w-full max-w-md border border-gray-700">
+        <h2 class="text-3xl font-bold mb-6 text-blue-400 text-center">Join Workspace</h2>
+        
+        {% with msgs = get_flashed_messages() %}
+            {% for m in msgs %}
+                <div class="bg-red-900/20 border border-red-800 text-red-400 px-4 py-2 rounded mb-4 text-xs text-center">
+                    {{m}}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <div class="grid grid-cols-1 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Pick a Login ID</label>
+                    <input type="text" name="idname" placeholder="e.g. jeet_01" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 focus:border-blue-500 outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Email (for PIN)</label>
+                    <input type="email" name="email" placeholder="name@email.com" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 focus:border-blue-500 outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Display Name</label>
+                    <input type="text" name="display_name" placeholder="e.g. Jeet" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 focus:border-blue-500 outline-none" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Password</label>
+                    <input type="password" name="password" placeholder="••••••••" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 focus:border-blue-500 outline-none" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition duration-200">
+                Register & Send PIN
+            </button>
+        </form>
+
+        <div class="mt-6 text-center text-xs">
+            <p class="text-gray-500 mb-2">Already have a workspace?</p>
+            <a href="/login" class="text-blue-400 font-bold hover:underline">Sign In Instead</a>
+        </div>
+    </div>
+</body>
+</html>

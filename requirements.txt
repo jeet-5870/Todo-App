@@ -1,0 +1,10 @@
+flask
+flask-sqlalchemy
+flask-login
+flask-mail
+flask-limiter
+flask-wtf
+python-dotenv
+psycopg2-binary
+redis
+gunicorn

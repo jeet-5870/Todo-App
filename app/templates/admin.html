@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center | Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen p-6 md:p-12">
+
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-4xl font-black tracking-tighter text-white uppercase">War Room<span class="text-blue-600">.</span></h1>
+                <p class="text-gray-500 font-mono text-sm">Authenticated: {{ current_user.idname }}</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="{{ url_for('routes_bp.email_logs') }}" class="bg-gray-800 border border-gray-700 px-6 py-2 rounded-xl hover:bg-gray-700 transition font-bold">Logs</a>
+                <a href="{{ url_for('routes_bp.dashboard') }}" class="bg-blue-600 px-6 py-2 rounded-xl hover:bg-blue-500 transition font-bold">Exit</a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="bg-gray-800 p-8 rounded-3xl border border-gray-700">
+                <p class="text-xs font-bold text-blue-400 uppercase tracking-widest mb-2">Users</p>
+                <p class="text-5xl font-black text-white">{{ active }}</p>
+            </div>
+            <div class="bg-gray-800 p-8 rounded-3xl border border-gray-700">
+                <p class="text-xs font-bold text-green-400 uppercase tracking-widest mb-2">Tasks</p>
+                <p class="text-5xl font-black text-white">{{ tasks }}</p>
+            </div>
+            <div class="bg-gray-800 p-8 rounded-3xl border border-red-900/30">
+                <p class="text-xs font-bold text-red-500 uppercase tracking-widest mb-2">Rate Limited</p>
+                <p class="text-5xl font-black text-white">{{ limit_count }}</p>
+            </div>
+            <div class="bg-gray-800 p-8 rounded-3xl border border-yellow-900/30">
+                <p class="text-xs font-bold text-yellow-500 uppercase tracking-widest mb-2">Email Errors</p>
+                <p class="text-5xl font-black text-white">{{ email_fails }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 bg-gray-800 p-10 rounded-[3rem] border border-gray-700 shadow-2xl">
+                <h2 class="text-2xl font-bold mb-8">Push Notification to All Users</h2>
+                <form method="POST" class="space-y-6">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <input type="text" name="title" placeholder="Announcement Title" required class="w-full bg-gray-900 border border-gray-700 rounded-2xl p-4 focus:ring-2 ring-blue-500 outline-none">
+                    <textarea name="message" rows="4" placeholder="Detailed message..." required class="w-full bg-gray-900 border border-gray-700 rounded-2xl p-4 focus:ring-2 ring-blue-500 outline-none"></textarea>
+                    <div class="flex gap-4">
+                        <select name="style" class="bg-gray-900 border border-gray-700 rounded-2xl px-6 py-4 outline-none">
+                            <option value="blue">Blue (Info)</option>
+                            <option value="red">Red (Urgent)</option>
+                            <option value="green">Green (Success)</option>
+                        </select>
+                        <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-500 py-4 rounded-2xl font-black uppercase tracking-widest transition">Launch Broadcast</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-gray-800 p-8 rounded-[2.5rem] border border-gray-700">
+                    <h3 class="font-bold mb-2">App Status</h3>
+                    <p class="text-xs text-gray-500 mb-6">Restricts dashboard access to admins only.</p>
+                    <form method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <input type="hidden" name="toggle_maintenance" value="true"/>
+                        <button class="w-full py-4 rounded-2xl font-black uppercase transition {{ 'bg-red-600 shadow-lg shadow-red-900/50' if maintenance else 'bg-gray-900 border border-gray-700 text-gray-400' }}">
+                            {{ 'Turn Off' if maintenance else 'Turn On' }}
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-gray-800 p-8 rounded-[2.5rem] border border-gray-700">
+                    <h3 class="font-bold mb-2">Cache Engine</h3>
+                    <p class="text-xs text-gray-500 mb-6">Force refresh data for all 50k users.</p>
+                    <form method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <input type="hidden" name="flush_cache" value="true"/>
+                        <button class="w-full py-4 rounded-2xl bg-gray-900 border border-gray-700 text-red-500 font-black uppercase hover:bg-red-600 hover:text-white transition">
+                            Flush Redis Cache
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
