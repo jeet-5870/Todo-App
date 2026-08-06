@@ -1,11 +1,9 @@
-# --- Security & Secrets ---
 .env
 .env.local
 .env.*
 instance/
 secrets.json
 
-# --- Python & Virtual Environments ---
 __pycache__/
 *.py[cod]
 *$py.class
@@ -16,22 +14,17 @@ ENV/
 .pytest_cache/
 .coverage
 
-# --- Databases & Caches ---
 *.sqlite
 *.sqlite3
 *.db
 dump.rdb
 .webassets-cache
 
-# --- System & IDEs ---
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 *.swp
-
-# --- Render & Deployment ---
-# (Note: Do NOT ignore requirements.txt or .python-version)
 
 .env
 __pycache__/

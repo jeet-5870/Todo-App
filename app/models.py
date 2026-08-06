@@ -20,6 +20,7 @@ class User(UserMixin, db.Model):
     reset_pin = db.Column(db.String(6), nullable=True)
     tasks = db.relationship('Task', backref='owner', lazy=True)
     read_notifications = db.relationship('Notification', secondary=notification_reads, backref='readers')
+    contest_platforms = db.Column(db.String(200), default="codeforces,codechef,atcoder")
 
 class LegacyUser(db.Model):
     id = db.Column(db.Integer, primary_key=True)

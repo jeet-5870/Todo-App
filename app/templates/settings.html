@@ -8,6 +8,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
         [x-cloak] { display: none !important; }
+        .bg-gray-750 { background-color: #2d3748; }
     </style>
 </head>
 <body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center p-4" x-data="{ showModal: false }">
@@ -15,10 +16,22 @@
     <div class="bg-gray-800 p-6 md:p-8 rounded-2xl shadow-2xl w-full max-w-md border border-gray-700">
         <div class="flex items-center gap-4 mb-8">
             <a href="{{ url_for('routes_bp.dashboard') }}" class="p-2 hover:bg-gray-700 rounded-lg transition text-gray-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
             </a>
             <h2 class="text-2xl font-bold text-white">Account Settings</h2>
         </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="mb-4 p-3 rounded-xl bg-blue-900/30 border border-blue-500/50 text-blue-400 text-sm">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
 
         <form method="POST" action="{{ url_for('routes_bp.settings') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
@@ -40,7 +53,22 @@
                 </div>
             </div>
 
-            <div class="mb-8">
+            <div class="mb-8 pt-6 border-t border-gray-700">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Contest Notifications</h3>
+                <p class="text-[11px] text-gray-500 mb-4">Select platforms for your automated todo lists:</p>
+                <div class="grid grid-cols-2 gap-3">
+                    {% for platform in all_platforms %}
+                    <label class="flex items-center p-3 bg-gray-900 border border-gray-700 rounded-xl cursor-pointer hover:bg-gray-750 transition has-[:checked]:border-blue-500 has-[:checked]:bg-blue-900/20">
+                        <input type="checkbox" name="platforms" value="{{ platform }}" 
+                               class="w-4 h-4 text-blue-600 bg-gray-800 border-gray-600 rounded focus:ring-blue-500"
+                               {% if platform in user_platforms %}checked{% endif %}>
+                        <span class="ml-3 text-sm font-medium text-gray-300 capitalize">{{ platform }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="mb-8 pt-6 border-t border-gray-700">
                 <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4">Security</h3>
                 <div>
                     <label class="block text-xs text-gray-400 mb-1 ml-1">New Password</label>
@@ -59,9 +87,8 @@
         <div class="mt-12 pt-8 border-t border-red-900/30">
             <h3 class="text-xs font-bold text-red-500 uppercase tracking-wider mb-4">Danger Zone</h3>
             <p class="text-[11px] text-gray-500 mb-4">
-                Deleting your account will wipe all your tasks. This action is irreversible.
+                Deleting your account will wipe all your tasks and notification settings. This action is irreversible.
             </p>
-            
             <button type="button" @click="showModal = true" class="w-full bg-transparent border border-red-900/50 text-red-500 hover:bg-red-600 hover:text-white py-3 rounded-xl text-sm font-semibold transition duration-200">
                 Delete My Account Permanently
             </button>
@@ -69,12 +96,11 @@
 
         <div class="mt-8 pt-6 border-t border-gray-700">
             <p class="text-[10px] text-gray-600 text-center uppercase tracking-widest">
-                Account Created: {{ current_user.public_id }}
+                Account ID: {{ current_user.public_id }}
             </p>
         </div>
     </div>
 
-    
     <div x-show="showModal" 
          x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
@@ -110,6 +136,5 @@
             </div>
         </div>
     </div>
-
 </body>
 </html>

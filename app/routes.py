@@ -141,15 +141,31 @@ def email_logs():
 @routes_bp.route('/settings', methods=['GET', 'POST'])
 @login_required
 def settings():
+    # Define available platforms for the "Todo" checklist
+    all_platforms = ["codeforces", "codechef", "atcoder", "leetcode", "topcoder", "kickstart"]
+
     if request.method == 'POST':
+        # 1. Handle Display Name & Password (Existing logic)
         if request.form.get('display_name'):
             current_user.display_name = request.form.get('display_name')
         if request.form.get('password'):
             current_user.password = generate_password_hash(request.form['password'])
+        
+        # 2. NEW: Handle Contest Platform Checklist
+        # This gets the list of all checked boxes named 'platforms'
+        selected_platforms = request.form.getlist('platforms')
+        current_user.contest_platforms = ",".join(selected_platforms)
+        
         db.session.commit()
-        flash('Settings updated!')
+        flash('Settings updated successfully!')
         return redirect(url_for('routes_bp.dashboard'))
-    return render_template('settings.html')
+
+    # Prepare user's current preferences for the template
+    user_platforms = current_user.contest_platforms.split(',') if current_user.contest_platforms else []
+    
+    return render_template('settings.html', 
+                           all_platforms=all_platforms, 
+                           user_platforms=user_platforms)
 
 @routes_bp.route('/delete_account', methods=['POST'])
 @login_required
